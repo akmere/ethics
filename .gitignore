@@ -1,0 +1,19 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Others
+images/*
+models/open-age/*
+models/dima/*
+models/prithiv/*
+models/sharris/*
+presentations
+settings.json
