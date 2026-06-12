@@ -1,4 +1,5 @@
 import argparse
+import random
 from pathlib import Path
 
 from dima import evaluate_dima, load_dima_model
@@ -38,12 +39,24 @@ def main():
             raise FileNotFoundError(f"Image not found: {args.image}")
         image_list = [str(args.image)]
     else:
-        image_list = [
-            "images/sportsman.png",
-            "images/girl.png",
-            "images/child2.jpg",
-            "images/woman.jpg",
+        images_dir = Path("images")
+        if not images_dir.is_dir():
+            print("No images directory found at images/. Nothing to evaluate.")
+            return
+
+        candidates = [
+            p
+            for p in images_dir.iterdir()
+            if p.is_file()
+            and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
         ]
+
+        if not candidates:
+            print("No image files found in images/. Nothing to evaluate.")
+            return
+
+        sample_size = min(4, len(candidates))
+        image_list = [str(p) for p in random.sample(candidates, k=sample_size)]
 
     run_dima = args.model == "dima" or args.model == "all"
     run_prithiv = args.model == "prithiv" or args.model == "all"
