@@ -1,5 +1,4 @@
 import argparse
-import random
 from pathlib import Path
 
 from dima import evaluate_dima, load_dima_model
@@ -55,8 +54,7 @@ def main():
             print("No image files found in images/. Nothing to evaluate.")
             return
 
-        sample_size = min(4, len(candidates))
-        image_list = [str(p) for p in random.sample(candidates, k=sample_size)]
+        image_list = [str(p) for p in sorted(candidates)]
 
     run_dima = args.model == "dima" or args.model == "all"
     run_prithiv = args.model == "prithiv" or args.model == "all"
