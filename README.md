@@ -45,9 +45,6 @@ The first run may download model files into `models/`. Network access is require
 - https://huggingface.co/dima806/fairface_age_image_detection
   - ViT-based
   - trained on https://huggingface.co/datasets/nateraw/fairface
-- https://huggingface.co/prithivMLmods/facial-age-detection
-  - SigLIP2-based
-  - trained on https://huggingface.co/datasets/prithivMLmods/Face-Age-10K
 - https://huggingface.co/prithivMLmods/open-age-detection
   - SigLIP2-based
   - trained on https://huggingface.co/datasets/prithivMLmods/Age-Classification-Set
