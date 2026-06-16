@@ -7,7 +7,7 @@ This project compares a few age-detection models on the sample images in `images
 - 20k+ face images (only single face in one image)
 - we use the aligned and cropped faces
 - labels are embedded in each filename using this format:
-  - [age]\_[gender]\_[race]\_[date&time].jpg
+  - [age]\_[gender]\_[race]\_[date&time].jpg.chip.jpg
   - [age]: integer from 0 to 116, indicating age
   - [gender]: 0 (male) or 1 (female)
   - [race]: integer from 0 to 4
@@ -92,6 +92,11 @@ uv run python main.py --model dima --image /path/to/image.jpg
 ```
 
 If `--image` is omitted, the script evaluates the sample images in `images/`.
+
+Evaluation CSV outputs are written to `results/`:
+
+- `results/dima_evaluation.csv`
+- `results/openage_evaluation.csv`
 
 ## Requirements
 

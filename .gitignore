@@ -14,5 +14,6 @@ images/*
 models/open-age/*
 models/dima/*
 datasets/*
+results/analysis
 presentations
 settings.json
